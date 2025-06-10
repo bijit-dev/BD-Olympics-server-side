@@ -35,7 +35,7 @@ async function run() {
             const result = await athleticEvent.find().toArray();
             res.send(result);
         });
-        
+
 
         // create event
         app.post('/create-event', async (req, res) => {
@@ -44,10 +44,18 @@ async function run() {
             res.send(result);
         })
 
+        // Event Details api
+        app.get('/events/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) }
+            const result = await athleticEvent.findOne(query);
+            res.send(result)
+        });
 
 
 
-        
+
+
         // Send a ping to confirm a successful connection
         await client.db("admin").command({ ping: 1 });
         console.log("Pinged your deployment. You successfully connected to MongoDB!");
