@@ -39,11 +39,15 @@ async function run() {
 
         // create event
         app.post('/create-event', async (req, res) => {
-            const newGroup = req.body;
-            const result = await athleticEvent.insertOne(newGroup);
+            const newEvent = req.body;
+            const result = await athleticEvent.insertOne(newEvent);
             res.send(result);
         })
 
+
+
+
+        
         // Send a ping to confirm a successful connection
         await client.db("admin").command({ ping: 1 });
         console.log("Pinged your deployment. You successfully connected to MongoDB!");
