@@ -45,13 +45,35 @@ async function run() {
         })
 
         // Event Details api
-        app.get('/events/:id', async (req, res) => {
+        app.get('/event/:id', async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) }
             const result = await athleticEvent.findOne(query);
             res.send(result)
         });
 
+        // update event
+        app.put('/event/:id', async (req, res) => {
+            const id = req.params.id;
+            const filter = { _id: new ObjectId(id) }
+            const options = { upsert: true };
+            const updatedEvent = req.body;
+            const updatedDoc = {
+                $set: updatedEvent
+            }
+            const result = await athleticEvent.updateOne(filter, updatedDoc, options);
+
+            res.send(result);
+        })
+
+        // delete event
+        app.delete('/event/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = { _id: new ObjectId(id) }
+            const result = await athleticEvent.deleteOne(query);
+            res.send(result);
+
+        })
 
 
 
