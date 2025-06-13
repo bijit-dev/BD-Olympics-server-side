@@ -29,10 +29,17 @@ async function run() {
         await client.connect();
 
         const athleticEvent = client.db('athletichubDb').collection('events');
+        const bookingCollection = client.db('bookingEventsDB').collection('booking');
 
         // get all events
         app.get('/events', async (req, res) => {
-            const result = await athleticEvent.find().toArray();
+            const email = req.query.email;
+            const query = {};
+            if (email) {
+                query.creatorEmail = email;
+            }
+
+            const result = await athleticEvent.find(query).toArray();
             res.send(result);
         });
 
@@ -62,7 +69,6 @@ async function run() {
                 $set: updatedEvent
             }
             const result = await athleticEvent.updateOne(filter, updatedDoc, options);
-
             res.send(result);
         })
 
@@ -73,6 +79,14 @@ async function run() {
             const result = await athleticEvent.deleteOne(query);
             res.send(result);
 
+        })
+
+
+        // booking events
+        app.post('/booking', async (req, res) => {
+            const newBooking = req.body;
+            const result = await bookingCollection.insertOne(newBooking);
+            res.send(result);
         })
 
 
